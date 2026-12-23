@@ -69,8 +69,8 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 | Birleşme | Pim | Giriş |
 |---|---|---|
 | Ön şase – arka yarı | 5 mm yüksekliğinde iki dil, biri 6 mm biri 4 mm geniş | yatay, 5,5 mm |
-| Üst yapı – ön şase | iki ayrı pim, bir köşesi kırık 4 x 3 mm | her yanda 2,7 mm (yuva 2,8 mm) |
-| Çekici üstü – çekici altı | aynı iki pim | her yanda 2,7 mm (yuva 2,8 mm) |
+| Üst yapı – ön şase | iki ayrı pim, bir köşesi kırık 4 x 3 mm | her yanda 2,7 mm (yuva 3,2 mm) |
+| Çekici üstü – çekici altı | aynı iki pim | her yanda 2,7 mm (yuva 3,2 mm) |
 | Römork – çekici (beşinci teker) | D pim | 3 mm |
 | Kutular – güverte veya destek | dört dikdörtgen pim; öndekiler 3,8 mm, arkadakiler 3 mm uzun | 3,5 mm |
 | Destek – güverte | dört pim, kutularınkiyle aynı | 3,5 mm |
@@ -88,6 +88,8 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 6. Standın iki yarısını kırlangıç dillerle birleştirip aracı yuvalara oturtun.
 
 Destek çerçeveleri yol konumunda kullanılmaz.
+
+**Yapıştırma.** Ön şasenin iki dilini, `8_pim_4adet` pimlerini (üst yapı ve çekici üstü) ve standın iki yarısını yapıştırın. Kutuları ve destek çerçevelerini yapıştırmayın; yol ve dik konum arasında sökülüp takılırlar. Beşinci teker pimi ve aracın stand yuvaları isteğe bağlıdır.
 
 ## Dış ayrıntılar
 
