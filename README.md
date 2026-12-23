@@ -6,6 +6,8 @@
 SİPER Ürün-1 hava savunma sisteminin fırlatma aracının basılabilir maketi: Mercedes-Benz Zetros 6x6 çekici, iki dingilli yarı römork ve altı kapalı fırlatma kutusu.
 Yalnız dış görünüş, durağan sergi maketidir. Mühimmat ve iç yapı modellenmedi.
 
+Henüz basılıp denenmedi.
+
 ![3/4 görünüm](render_34.png)
 
 | Yol konumu | Dik konum |
@@ -57,6 +59,7 @@ Stand 310 x 53 mm, iki parça.
 0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. STL'ler baskı yönünde kaydedilmiştir, döndürmeyin.
 En uzun parça standın arka yarısıdır (160,9 mm); A1 mini tablasına düz sığar.
 Antenler ve vinç direkçiği yaklaşık 1 ile 1,6 mm kalınlığındadır, parçayı tabladan alırken dikkat edin.
+Arkadaki iki hortum 1,3 mm kalınlığındadır ve alt kısımları boştadır; `1_romork_arka` parçasında hortumlardan tutmayın.
 `renksiz_STL` tek renk baskı içindir. Renkler yalnız `renkli_OBJ` ve `renkli_GLB` dosyalarındadır, tek renk basarsanız elle boyayın.
 
 ## Geçmeler
@@ -91,7 +94,7 @@ Destek çerçeveleri yol konumunda kullanılmaz.
 - Kabin: eğik tek parça ön cam ve silecekler, içeride kalan camlar ve çerçeveleri, kaputa oyulu dilimli ızgara, çamurluktaki oval sinyal lambaları, aynalar, sağda hava borusu, tavan kapağı ve ikaz lambaları.
 - Çekici: altı açık ince tampon kirişi, yuvarlak lambalar, çekme kancaları, vinç kutusu, yakıt tankı, filtre kutusu, basamaklar, kabin arkası dolaplar, beşinci teker, oluklu kanallar.
 - Tekerlekler: lastik siyah, jant gövde renginde, göbek diski ve altı delik.
-- Römork: yan dolaplar ve kapak çizgileri, merdivenler, kriko silindirleri, park ve arka destek ayakları, havalandırmalı kutu, kumanda dolabı ve çapraz bağları, stepne, direkçik, antenler.
+- Römork: yan dolaplar ve kapak çizgileri, merdivenler, kriko silindirleri, park ve arka destek ayakları, arka saptırıcıda çapraz kafes, iki stop lambası grubu ve üç takoz, altından sarkan iki U hortum, havalandırmalı kutu, kumanda dolabı ve çapraz bağları, stepne, direkçik, antenler.
 - Kutular: 3 yan yana 2 kat. Yan sütunların önü düz, orta sütun daralan ağızlı. Panel çizgileri, kırmızı arka kapaklar.
 
 | ![ön yakın plan](render_detay_on.png) | ![arka](render_arka.png) |
@@ -106,6 +109,7 @@ Destek çerçeveleri yol konumunda kullanılmaz.
 - Dik konum açısı 65 derece alındı. Atış görüntüsünden göz kararı ölçüldü, resmi değer değildir.
 - Gerçek kaldırma düzeneği (hidrolik silindirlerin yeri ve sayısı) fotoğraflarda net görünmüyor. Destek çerçevesi onun sadeleştirilmiş bir temsilidir.
 - Üst yapının ve dolapların arka yüzü, römorkun alt tarafı yaklaşıktır.
+- Arka kafesin kiriş düzeni ve hortumların bağlandığı noktalar tek arka 3/4 fotoğraftan sadeleştirilerek alındı.
 - Ön tamponun altı, kaz boynu altındaki oluklu kanallar ve hortumlar sadeleştirildi.
 - Basılabilmesi için tekerlek üstleri çamurluk altında gövdeye bağlandı, şase araları dolu yapıldı.
 

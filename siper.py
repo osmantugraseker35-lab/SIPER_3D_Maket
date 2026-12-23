@@ -189,31 +189,43 @@ def sapt(y0, y1):
 
 plan = hull(B(-0.7, 0.95, -1.38, 1.38, ZD - 0.02, ZD), B(-0.7, 0.95, -1.12, 1.12, 0.97, 0.99))
 ar += sapt(-1.4, 1.4) ^ (plan + B(0.94, 1.4, -1.20, 1.20, 0.9, ZD))
-kes = Manifold()
-
-
 def egik(y0, y1, x0, x1, d0, d1):
-    """Saptiricinin egik yuzeyi boyunca; x0..x1 arka yuzde yatay konum, d: yuzeyden disa mm."""
-    n = np.array([-1.04, 0, -1.26]); n /= np.linalg.norm(n)
-    z = lambda x: 2.02 - (x + 0.60) * 1.04 / 1.26
-    p = XZ([(x0, z(x0)), (x1, z(x1)), (x1 + 0.2, z(x1) + 0.2), (x0 + 0.2, z(x0) + 0.2)], y0, y1)
-    a = p.translate(list(n * d1))
-    return hull(a, p.translate(list(-n * d0)))
+    """Saptiricinin egik yuzeyi boyunca dilim; x0..x1 yatay konum, d0 mm iceri, d1 mm disa."""
+    n = np.array([-1.04, -1.26]) / np.hypot(1.04, 1.26) / K          # (x, z) disa, 1 mm
+    pts = [np.array([x, 2.02 - (x + 0.60) * 1.04 / 1.26]) for x in (x0, x1)]
+    return XZ([pts[0] - n * d0, pts[1] - n * d0, pts[1] + n * d1, pts[0] + n * d1], y0, y1)
 
 
-for y in (-1.05, -0.35, 0.35, 1.05):                                # takviye oluklari
-    kes += egik(y - 0.04, y + 0.04, -0.52, 0.55, -0.5, 1.0) ^ B(-1, 1, -2, 2, 0, ZD - 0.08)
-kes += egik(-1.5, 1.5, -0.20, -0.16, -0.5, 1.0)
-ar -= kes
-lamba, tampon_siyah = [], []
+def dikme(y0, u0, y1, u1, w=0.09, d1=0.3):
+    """Egik yuz uzerinde (y, u) noktalari arasinda kabartma kiris; u yatay x, metre."""
+    return hull(*[egik(y - w / 2, y + w / 2, u - w / 2, u + w / 2, 1.0, d1) for y, u in ((y0, u0), (y1, u1))])
+
+
+ar -= egik(-0.96, 0.96, -0.48, 0.50, 0.8, 0.5)                      # kafes arasi cukur
+# capraz kafes: iki yatay kiris, aralarinda zikzak, iki yanda ana kol
+for u, yg in ((-0.52, 1.18), (-0.20, 1.14), (0.55, 0.98)):
+    ar += dikme(-yg, u, yg, u)
+zik = [(-0.95, 0.55), (-0.62, -0.20), (-0.30, 0.55), (0.0, -0.20), (0.30, 0.55), (0.62, -0.20), (0.95, 0.55)]
+for (ya, ua), (yb, ub) in zip(zik, zik[1:]):
+    ar += dikme(ya, ua, yb, ub)
 for s in (1, -1):
-    l = egik(s * 0.50, s * 0.95, 0.05, 0.19, 0.4, 0.5)
-    ar += l; lamba.append(l)
+    ar += dikme(s * 1.18, -0.54, s * 0.98, 0.56, 0.10)
+lamba, tampon_siyah, stop, stop_cerceve = [], [], [], []
+for s in (1, -1):                                                   # stop lambasi gruplari
+    g = egik(s * 0.50, s * 0.98, 0.27, 0.45, 1.0, 0.6)
+    ar += g; stop_cerceve.append(g)
+    for i, y in enumerate((0.535, 0.645, 0.755, 0.865)):
+        goz = egik(s * y, s * (y + 0.08), 0.31, 0.41, 1.0, 0.8)
+        ar += goz
+        (lamba if i == 3 else stop).append(goz)
+for y in (-0.8, 0.0, 0.8):
+    ar += egik(y - 0.13, y + 0.13, -0.20, -0.02, 1.0, 0.3)            # takoz tabani
+
 hortum = []
-for s in (1, -1):                                                   # alt kenardaki hortumlar
-    uc = [(s * 0.55, 0.42), (s * 0.36, 0.52), (s * 0.20, 0.50), (s * 0.10, 0.36)]
-    for (ya, xa), (yb, xb) in zip(uc, uc[1:]):
-        h = hull(egik(ya - 0.04, ya + 0.04, xa, xa + 0.07, 0.4, 0.55), egik(yb - 0.04, yb + 0.04, xb, xb + 0.07, 0.4, 0.55))
+U = [(0.07, 1.26), (0.09, 0.96), (0.40, 0.53), (0.52, 0.44), (0.66, 0.44), (0.78, 0.55), (0.80, 1.26)]
+for s in (1, -1):                                                   # ortadan sarkan iki U hortum
+    for (ya, za), (yb, zb) in zip(U, U[1:]):
+        h = hull(*[cylx(m(0.55) - 1.2, m(0.55) + 0.3, s * m(y), m(z), 0.65, 20) for y, z in ((ya, za), (yb, zb))])
         ar += h; hortum.append(h)
 for y in (-0.8, 0.0, 0.8):                                          # takozlar
     t = cylx(m(-0.45), m(0.25), m(y), m(1.62), m(0.09), 32)
@@ -263,8 +275,9 @@ for y, w in DIL:
 kama = [(-0.44, 2.08), (0.70, 1.05), (1.30, 1.05), (1.30, 2.08)]     # cevresinde kum rengi serit
 disi = B(0.95, 2, -1.12, 1.12, 0, 3) + B(0.95, 2, 1.197, 3, 0, 3) + B(0.95, 2, -3, -1.197, 0, 3)     # merdiven kum kalsin
 kama_yan = XZ(kama, 1.0, 1.5) + XZ(kama, -1.5, -1.0) - disi
-ar_renk = [("jant", tj), ("lastik", tg - bant), ("turuncu", union(lamba)), ("kirmizi", union(hortum)),
-           ("koyu", union(tampon_siyah) + kama_yan)]
+ar_renk = [("jant", tj), ("lastik", tg - bant), ("turuncu", union(lamba)), ("kirmizi", union(hortum) + union(stop)),
+           ("koyu", union(tampon_siyah) + union(stop_cerceve) + kama_yan),
+           ("golge", egik(-0.96, 0.96, -0.48, 0.50, 1.1, -0.7))]
 
 # ------------------------------------------------------------ ROMORK ON (bas asagi basilir)
 ZU = 1.65
@@ -665,7 +678,7 @@ stl = {
 if __name__ == "__main__":
     OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(__file__) or ".")
     RGB.update({"kum": [0.52, 0.37, 0.19, 0.0, 0.6], "jant": [0.55, 0.42, 0.25, 0.0, 0.5], "turuncu": [0.75, 0.22, 0.01, 0.0, 0.4],
-                "cam": [0.012, 0.022, 0.035, 0.5, 0.06], "koyu": [0.022, 0.022, 0.022, 0.0, 0.6]})
+                "cam": [0.012, 0.022, 0.035, 0.5, 0.06], "koyu": [0.022, 0.022, 0.022, 0.0, 0.6], "golge": [0.2, 0.14, 0.07, 0.0, 0.7]})
     KU = lambda x0, x1, y0, y1: box(m(x0), m(x1), y0, y1, -20, 80)
     yaz(OUT, {
         "ad": "siper", "parcalar": parcalar, "stl": stl,
