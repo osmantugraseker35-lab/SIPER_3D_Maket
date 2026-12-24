@@ -72,7 +72,7 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 | Üst yapı – ön şase | iki ayrı pim, bir köşesi kırık 4 x 3 mm | her yanda 2,7 mm (yuva 3,2 mm) |
 | Çekici üstü – çekici altı | aynı iki pim | her yanda 2,7 mm (yuva 3,2 mm) |
 | Römork – çekici (beşinci teker) | D pim | 3 mm |
-| Kutular – güverte veya destek | dört dikdörtgen pim; öndekiler 3,8 mm, arkadakiler 3 mm uzun | 3,5 mm |
+| Kutular – güverte veya destek | dört dikdörtgen pim, iç köşesi kırık; öndekiler 3,8 mm, arkadakiler 3 mm uzun | 3,5 mm |
 | Destek – güverte | dört pim, kutularınkiyle aynı | 3,5 mm |
 
 ![montaj kesitleri](render_montaj.png)
@@ -84,7 +84,7 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 3. Çekici altına iki pim koyun, çekici üstünü oturtun.
 4. Römorkun kaz boynunu çekicinin D pimine indirin.
 5. Yol konumu: kutuları doğrudan güvertedeki dört yuvaya oturtun.
-   Dik konum: önce iki destek çerçevesini güverteye takın (eğik koldaki pim yuvaları çerçevenin yalnız bir düz yüzüne açıktır; açık yüzler birbirine, kapalı yüzler dışa baksın), sonra kutuları çerçevelerin eğik yüzündeki pim yerlerine, yukarı arka taraftan yerleştirin.
+   Dik konum: önce iki destek çerçevesini güverteye takın (eğik koldaki pim yuvaları çerçevenin yalnız bir düz yüzüne açıktır; açık yüzler birbirine, kapalı yüzler dışa baksın; kırık pim köşesi yüzünden sol ve sağ çerçeve yer değiştirince oturmaz), sonra kutuları çerçevelerin eğik yüzündeki pim yerlerine, yukarı arka taraftan yerleştirin.
 6. Standın iki yarısını kırlangıç dillerle birleştirip aracı yuvalara oturtun.
 
 Destek çerçeveleri yol konumunda kullanılmaz.

@@ -116,9 +116,10 @@ ZD = 2.17                                    # romork guverte ustu (kanister tab
 PIM_BOY = 3.5
 
 
-def pim_asagi(x, y, z, sx, sy, boy=PIM_BOY):
-    """z duzleminden asagi inen ucu pahli dikdortgen pim."""
-    return peg(r_sect(sx, sy), boy).mirror([0, 0, 1]).translate([x, y, z])
+def pim_sec(lx, s):
+    """Ic kosesi kirik dikdortgen: sol ve sag destek yer degistiremez."""
+    a, b = lx / 2, -s * PIM_W / 2
+    return r_sect(lx, PIM_W) - cs([(a, b), (a - 1.4, b), (a, b + s * 1.4)])
 
 
 def yuva_asagi(x, y, z, sec, boy):
@@ -170,7 +171,7 @@ for y in CL_Y:
             oy += c_yz(kap - kap.offset(-0.6, JT), m(6.45) - 0.45, m(7))
 kut -= oy
 kut += union(etiket)
-kut_pim = union(pim_asagi(m(x), s * PY, m(ZD), lx, PIM_W) for x, lx in PX for s in (1, -1))
+kut_pim = union(peg(pim_sec(lx, s), PIM_BOY).mirror([0, 0, 1]).translate([m(x), s * PY, m(ZD)]) for x, lx in PX for s in (1, -1))
 kut += kut_pim
 kut_renk = [("kirmizi", union(kirmizi))]
 
@@ -258,7 +259,7 @@ for s in (1, -1):
         ar += l; lamba.append(l)
     ar += yuz(0.45, 0.95, 1.45, 2.05, s, 1.25, -0.1, 0.5)
 ar += tg
-ar -= union(yuva_asagi(m(x), s * PY, m(ZD), r_sect(lx, PIM_W), PIM_BOY) for x, lx in PX for s in (1, -1))
+ar -= union(yuva_asagi(m(x), s * PY, m(ZD), pim_sec(lx, s), PIM_BOY) for x, lx in PX for s in (1, -1))
 # on parcanin dilleri
 DIL = ((0.45, 6.0), (-0.45, 4.0))            # (y metre, genislik mm)
 dil_z0 = m(1.65) - 5.0
@@ -594,8 +595,8 @@ def destek_profil():
 def destek(s):
     d = c_xz(destek_profil(), s * (DYC - DT / 2), s * (DYC + DT / 2)).translate([0, 0, m(ZD)])
     for x, lx in PX:
-        d += pim_asagi(m(x), s * PY, m(ZD), lx, PIM_W)
-        yv = socket(r_sect(lx, PIM_W), PIM_BOY + 0.4).mirror([0, 0, 1]).translate([m(x), s * PY, m(ZD)])
+        d += peg(pim_sec(lx, s), PIM_BOY).mirror([0, 0, 1]).translate([m(x), s * PY, m(ZD)])
+        yv = socket(pim_sec(lx, s), PIM_BOY + 0.4).mirror([0, 0, 1]).translate([m(x), s * PY, m(ZD)])
         d -= yv.transform(T_DIK)
     return d
 
