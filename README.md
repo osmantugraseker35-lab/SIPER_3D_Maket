@@ -84,7 +84,7 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 3. Çekici altına iki pim koyun, çekici üstünü oturtun.
 4. Römorkun kaz boynunu çekicinin D pimine indirin.
 5. Yol konumu: kutuları doğrudan güvertedeki dört yuvaya oturtun.
-   Dik konum: önce iki destek çerçevesini güverteye takın (yuva açıklığı birbirine baksın), sonra kutuları çerçevelerin eğik yüzündeki pim yerlerine, yukarı arka taraftan yerleştirin.
+   Dik konum: önce iki destek çerçevesini güverteye takın (eğik koldaki pim yuvaları çerçevenin yalnız bir düz yüzüne açıktır; açık yüzler birbirine, kapalı yüzler dışa baksın), sonra kutuları çerçevelerin eğik yüzündeki pim yerlerine, yukarı arka taraftan yerleştirin.
 6. Standın iki yarısını kırlangıç dillerle birleştirip aracı yuvalara oturtun.
 
 Destek çerçeveleri yol konumunda kullanılmaz.
