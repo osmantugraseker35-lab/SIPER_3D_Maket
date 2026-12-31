@@ -1,3 +1,152 @@
+[English](#english) · [Türkçe](#turkce)
+
+![3/4 görünüm](render_34.png)
+
+| Road position · Yol konumu | Upright position · Dik konum |
+|---|---|
+| ![yan](render_yan.png) | ![dik](render_dik.png) |
+
+![parçalar](render_parcalar.png)
+
+![montaj kesitleri](render_montaj.png)
+
+| ![ön yakın plan](render_detay_on.png) | ![arka](render_arka.png) |
+|---|---|
+
+![stand](render_stand.png)
+
+<a id="english"></a>
+
+# SİPER Product-1 launcher vehicle, 1:72 3D-printable model
+
+> **Before printing** · [Current per-part settings and 3MF files](BASKI.md). If the orientation, support or brim advice below differs, use the current table.
+
+> **Warning:** This is an unofficial hobby model. It is not connected with ASELSAN, ROKETSAN, TÜBİTAK SAGE, SSB, MSB, the Turkish Armed Forces, Mercedes-Benz or any other organisation.
+> Dimensions and details were taken from public pages and photos; do not use it as a technical reference.
+
+A printable model of the launcher vehicle of the SİPER Product-1 air defence system: Mercedes-Benz Zetros 6x6 tractor, two-axle semi-trailer and six closed launch boxes.
+Exterior only, a static display model. Ammunition and internals were not modelled.
+
+It has not been printed or tried yet.
+
+## Source for it being in service
+
+SİPER Product-1 entered the inventory on 28 October 2024: [Anadolu Agency](https://www.aa.com.tr/tr/savunma-sanayisi/celik-kubbenin-caydirici-gucu-siper-urun-1-sistemi-envantere-girdi/3377216), [TRT Haber](https://www.trthaber.com/haber/savunma/siper-envantere-girdi-884940.html), [TurDef](https://turdef.com/article/siper-product-1-long-range-ad-system-enters-inventory) (which also says the launcher is a trailer).
+
+## Size (1:72)
+
+The only published dimension is the launch box: 6450 x 850 x 800 mm ([exhibition board, DonanımHaber](https://www.donanimhaber.com/celik-kubbe-nin-neferi-siper-urun-2-ilk-defa-sergilendi--183848)). The board gives the Product-1 platform as "semi trailer".
+Vehicle dimensions were calculated from a delivery ceremony photo using this box as the scale. They are not exact.
+
+| | Estimated real | Model |
+|---|---|---|
+| Launch box | 6.45 x 0.85 x 0.80 m | 89.6 x 11.8 x 11.1 mm |
+| Overall length | 21.1 m | 292.6 mm |
+| Trailer width | 2.65 m | 36.8 mm (40.8 with mirrors) |
+| Cab roof | 2.9 m | 40 mm |
+| Top of boxes, road position | 3.9 m | 54.5 mm |
+| End of boxes, upright position | 8.7 m | 121 mm |
+| Wheel diameter | 1.2 m | 16.7 mm |
+| Axle spacing, trailer | 1.59 m | 22.1 mm |
+| Axle spacing, tractor | 4.33 + 1.46 m | 60.1 + 20.3 mm |
+
+Stand 310 x 53 mm, two pieces.
+
+## Parts
+
+| STL | Part | Print orientation | Colour |
+|---|---|---|---|
+| `1_romork_arka` | rear half of the trailer, wheels, exhaust deflector, rear legs | deck on the bed (upside down) | sand, tyres and deflector sides black, hoses red |
+| `2_romork_on` | front chassis of the trailer, step, jacks, parking legs, ladder under the cab | top on the bed (upside down) | sand, leg ends black |
+| `3_romork_ust` | control cabinet, large front cabinet, gooseneck, spare wheel, small mast | upright | sand, spare and hoses black |
+| `4_cekici_alt` | tractor chassis, six wheels, tank, bumper | top on the bed (upside down) | sand, tyres and bumper black |
+| `5_cekici_ust` | cab, hood, cabinets, fifth wheel | upright | sand, windows dark, indicators orange |
+| `6_kutular` | six launch boxes and lower frame | top on the bed (upside down) | sand, rear covers red |
+| `7_destek_2adet` | lifting frame for upright position, right and left together | lying down | sand |
+| `8_pim_4adet` | four separate fitting pins | lying down | not visible |
+| `9_stand_arka` | rear half of the stand | underside on the bed | anthracite, lettering white |
+| `10_stand_on` | front half of the stand | underside on the bed | anthracite, lettering white |
+
+## Printing
+
+0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, no supports. The STLs are saved in print orientation; do not rotate them.
+The longest part is the rear half of the stand (160.9 mm); it fits flat on the A1 mini bed.
+The antennas and small crane mast are about 1 to 1.6 mm thick; take care when removing the part from the bed.
+The two hoses at the back are 1.3 mm thick and their lower ends hang free; do not hold `1_romork_arka` by the hoses.
+`renksiz_STL` is for single-colour printing. Colours are only in the `renkli_OBJ` and `renkli_GLB` files; if you print in one colour, paint by hand.
+
+## Joints
+
+Clearance is 0.13 mm on each side, mouths are chamfered.
+
+| Joint | Pin | Insertion |
+|---|---|---|
+| Front chassis – rear half | two 5 mm high tongues, one 6 mm and one 4 mm wide | horizontal, 5.5 mm |
+| Upper structure – front chassis | two separate pins, 4 x 3 mm with one clipped corner | 2.7 mm on each side (slot 3.2 mm) |
+| Tractor top – tractor bottom | the same two pins | 2.7 mm on each side (slot 3.2 mm) |
+| Trailer – tractor (fifth wheel) | D pin | 3 mm |
+| Boxes – deck or support | four rectangular pins with the inner corner clipped; front ones 3.8 mm, rear ones 3 mm long | 3.5 mm |
+| Support – deck | four pins, same as those of the boxes | 3.5 mm |
+
+## Assembly order
+
+1. Push the two tongues of the front chassis into the rear half. The wide tongue is on the left side.
+2. Put two pins into the front chassis and seat the upper structure.
+3. Put two pins into the tractor bottom and seat the tractor top.
+4. Lower the trailer's gooseneck onto the D pin of the tractor.
+5. Road position: seat the boxes straight into the four slots on the deck.
+   Upright position: first fit the two support frames to the deck (the pin slots on the slanted arm are open to only one flat face of the frame; the open faces should face each other and the closed faces outward; because of the clipped pin corner, left and right frames do not fit if swapped), then place the boxes onto the pin seats on the slanted face of the frames from the upper rear side.
+6. Join the two halves of the stand with the dovetail tongues and seat the vehicle in the sockets.
+
+The support frames are not used in road position.
+
+**Gluing.** Glue the two tongues of the front chassis, the `8_pim_4adet` pins (upper structure and tractor top) and the two halves of the stand. Do not glue the boxes and support frames; they are removed and fitted to switch between road and upright positions. The fifth wheel pin and the vehicle's stand sockets are optional.
+
+## Exterior details
+
+- Cab: slanted one-piece windscreen and wipers, recessed windows and frames, slatted grille cut into the hood, oval indicator lamps on the fenders, mirrors, air pipe on the right, roof hatch and warning lights.
+- Tractor: thin bumper beam with open underside, round lamps, tow hooks, winch box, fuel tank, filter box, steps, cabinets behind the cab, fifth wheel, corrugated ducts.
+- Wheels: tyre black, rim body colour, hub disc and six holes.
+- Trailer: side cabinets and door lines, ladders, jack cylinders, parking and rear support legs, cross lattice on the rear deflector, two tail light groups and three chocks, two U hoses hanging below, vented box, control cabinet and its cross braces, spare wheel, small mast, antennas.
+- Boxes: 3 side by side in 2 layers. Side columns have flat fronts, the middle column a tapering mouth. Panel lines, red rear covers.
+
+## Uncertainties
+
+- Vehicle dimensions were derived from a single photo by perspective calculation; length may be off by up to 5 percent.
+- No straight front or straight side photo was found. The front face and left side were estimated from 3/4 photos. The left side was made the same as the right (the air pipe is on the right only).
+- The upright angle was taken as 65 degrees. It was judged by eye from a firing image and is not an official value.
+- The real lifting mechanism (position and number of hydraulic cylinders) is not clearly visible in photos. The support frame is a simplified representation of it.
+- The rear faces of the upper structure and cabinets and the underside of the trailer are approximate.
+- The beam layout of the rear lattice and the points where the hoses connect were taken, simplified, from a single rear 3/4 photo.
+- The underside of the front bumper and the corrugated ducts and hoses under the gooseneck are simplified.
+- To make it printable, the tops of the wheels were joined to the body under the fenders and the gaps in the chassis were filled.
+
+Deliberately left out: company logos and lettering, most cables and hoses, the star on the grille, tyre sidewall lettering, small writing on the boxes.
+
+## Files and regenerating
+
+`siper.py` (manifold3d, numpy, fontTools; Arial Bold from Windows for lettering) produces the STLs; `siper_blender.py` produces the colour models, the `siper.blend` file and the renders. `ortak.py` holds the joint, lettering, stand and export helpers.
+
+```
+python siper.py
+blender --background --factory-startup --python siper_blender.py -- .
+```
+
+## Photo sources
+
+Used for reference only, not in the repository:
+
+- DefenceTurk, 2025 delivery ceremony: [front 3/4](https://www.defenceturk.net/wp-content/uploads/2026/02/Siper-1-scaled.jpg), [rear 3/4](https://pbs.twimg.com/media/HFTftH8aYAANyrF.jpg)
+- [ROKETSAN firing image, DonanımHaber](https://www.donanimhaber.com/images/images/haber/183594/src/siper-urun-1-hava-savunma-sistemi-tsk-envanterine-girdi183594_0.jpg) (upright position)
+
+## License
+
+Code is MIT (`LICENSE`), models and images are CC BY 4.0 (`LICENSE-MODELS`).
+
+---
+
+<a id="turkce"></a>
+
 # SİPER Ürün-1 fırlatma aracı, 1:72 3D baskı maketi
 
 > **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
@@ -9,12 +158,6 @@ SİPER Ürün-1 hava savunma sisteminin fırlatma aracının basılabilir maketi
 Yalnız dış görünüş, durağan sergi maketidir. Mühimmat ve iç yapı modellenmedi.
 
 Henüz basılıp denenmedi.
-
-![3/4 görünüm](render_34.png)
-
-| Yol konumu | Dik konum |
-|---|---|
-| ![yan](render_yan.png) | ![dik](render_dik.png) |
 
 ## Hizmette olduğunun kaynağı
 
@@ -54,8 +197,6 @@ Stand 310 x 53 mm, iki parça.
 | `9_stand_arka` | standın arka yarısı | alt yüzü tablada | antrasit, yazı beyaz |
 | `10_stand_on` | standın ön yarısı | alt yüzü tablada | antrasit, yazı beyaz |
 
-![parçalar](render_parcalar.png)
-
 ## Baskı
 
 0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. STL'ler baskı yönünde kaydedilmiştir, döndürmeyin.
@@ -76,8 +217,6 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 | Römork – çekici (beşinci teker) | D pim | 3 mm |
 | Kutular – güverte veya destek | dört dikdörtgen pim, iç köşesi kırık; öndekiler 3,8 mm, arkadakiler 3 mm uzun | 3,5 mm |
 | Destek – güverte | dört pim, kutularınkiyle aynı | 3,5 mm |
-
-![montaj kesitleri](render_montaj.png)
 
 ## Montaj sırası
 
@@ -100,11 +239,6 @@ Destek çerçeveleri yol konumunda kullanılmaz.
 - Tekerlekler: lastik siyah, jant gövde renginde, göbek diski ve altı delik.
 - Römork: yan dolaplar ve kapak çizgileri, merdivenler, kriko silindirleri, park ve arka destek ayakları, arka saptırıcıda çapraz kafes, iki stop lambası grubu ve üç takoz, altından sarkan iki U hortum, havalandırmalı kutu, kumanda dolabı ve çapraz bağları, stepne, direkçik, antenler.
 - Kutular: 3 yan yana 2 kat. Yan sütunların önü düz, orta sütun daralan ağızlı. Panel çizgileri, kırmızı arka kapaklar.
-
-| ![ön yakın plan](render_detay_on.png) | ![arka](render_arka.png) |
-|---|---|
-
-![stand](render_stand.png)
 
 ## Emin olunmayanlar
 
